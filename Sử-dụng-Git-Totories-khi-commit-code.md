@@ -12,6 +12,7 @@ Git Totories là một phần mềm hỗ trợ việc commit và push code lên 
 ![image](https://github.com/techcomrade/fmECG/assets/109401010/ff321a4c-0c67-49df-add9-94878cb7c134)
 
 * Ghi nội dung commit
+
 ![image](https://github.com/techcomrade/fmECG/assets/109401010/66a899b7-400d-4557-81e8-a972f28ff50f)
 
 * Lựa chọn các file thay đổi muốn push lên github
