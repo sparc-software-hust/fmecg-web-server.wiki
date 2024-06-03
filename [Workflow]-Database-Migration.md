@@ -66,7 +66,7 @@ module.exports = {
 Việc thêm data vào migration giống như cách làm với `sequelize.define` trong các file models DTO.\
 Ví dụ khi thêm 1 trường `hobby` vào bảng `users`. Có 2 việc cần thực hiện:
 1. Tạo và chạy file migration
-2. Thêm trường trong `UserDTO.js`
+2. Thêm trường `hobby` trong `UserDTO.js`
 
 Hàm `up` và `down` được sửa như sau:
 ```js
