@@ -30,6 +30,8 @@ npm run migrate.all
 npm run seed.all
 ```
 
+Nếu thêm 1 trường mới vào bảng đã có sẵn, các bước sẽ được hướng dẫn trong `2.1`.
+
 ## 2. Các thao tác với migrations file
 #### 2.1. Schema migrations
 - Tạo 1 file migration
@@ -61,7 +63,43 @@ module.exports = {
   }
 };
 ```
-Việc thêm data vào migration giống như cách làm với `sequelize.define` trong các file models DTO. Tham khảo trong repo. 
+Việc thêm data vào migration giống như cách làm với `sequelize.define` trong các file models DTO.\
+Ví dụ khi thêm 1 trường `hobby` vào bảng `users`. Có 2 việc cần thực hiện:
+1. Tạo và chạy file migration
+2. Thêm trường trong `UserDTO.js`
+
+Hàm `up` và `down` được sửa như sau:
+```js
+module.exports = {
+  async up(queryInterface, Sequelize) {
+    const transaction = await queryInterface.sequelize.transaction();
+    try {
+      await queryInterface.addColumn(
+        'users',
+        'hobby',
+        {
+          type: Sequelize.DataTypes.STRING,
+        },
+        { transaction },
+      );
+      await transaction.commit();
+    } catch (err) {
+      await transaction.rollback();
+      throw err;
+    }
+  },
+  async down(queryInterface, Sequelize) {
+    const transaction = await queryInterface.sequelize.transaction();
+    try {
+      await queryInterface.removeColumn('users', 'hobby', { transaction });
+      await transaction.commit();
+    } catch (err) {
+      await transaction.rollback();
+      throw err;
+    }
+  },
+};
+```
 
 - Chạy 1 file migration
 ```
