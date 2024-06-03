@@ -23,7 +23,12 @@ Các câu lệnh để chạy migration đã được config trong `package.json
     "seed.rollback": "npx sequelize-cli db:seed:undo",
     "seed.rollback.name": "npx sequelize-cli db:seed:undo --seed",
     "seed.rollback.all": "npx sequelize-cli db:seed:undo:all"
-``` 
+```
+Trong repo đã có các sẵn các file migrations. Nếu lần đầu chạy, chúng ta sẽ run 2 dòng sau:
+```
+npm run migrate.all
+npm run seed.all
+```
 
 ## 2. Các thao tác với migrations file
 #### 2.1. Schema migrations
