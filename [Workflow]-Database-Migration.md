@@ -7,7 +7,7 @@ Các công cụ sử dụng:
 ## 1. Giải thích flow
 Flow migration chia làm 2 phần là schema migrations và data migrations (seed migrations). Sequelize có hỗ trợ chia làm 2 folder trong root directory:
 - Folder `migrations`: chứa các file migrations được tạo từ command line (sẽ được trình bày ở dưới).
-- Folder `seeders`: chứa các file dummy data được tạo từ command line.
+- Folder `seeders`: chứa các file dummy data được tạo từ command line.\
 Khi chạy các câu lệnh liên quan đến migrations, Sequelize sẽ lấy data từ 2 folder và đọc config từ file `.sequelizerc`.
 Các câu lệnh để chạy migration đã được config trong `package.json` như dưới đây:
 ```
@@ -87,7 +87,7 @@ npm run migration.rollback
 npm run migration.rollback.name
 ```
 
-#### 2.2 Seed migrations
+#### 2.2. Seed migrations
 - Tạo 1 seed
 ```
 npm run seed.create name-of file
@@ -133,6 +133,8 @@ module.exports = {
   id: '4404f003-1192-4aae-86e0-69dc273f181c'
 }
 `
+
+
 - Chạy 1 file seed
 ```
 npm run seed name-of-file
