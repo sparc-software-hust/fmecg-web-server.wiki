@@ -1,5 +1,7 @@
-Mỗi khi có trường mới update, việc thêm file migration sẽ không ảnh hưởng đến data và các trường hiện có. 
-* Library: Sequelize
+Mỗi khi có trường mới update, việc thêm file migration sẽ không ảnh hưởng đến data và các trường hiện có.
+Các công cụ sử dụng:
+* Library: Sequelize (yêu cầu có package `sequelize` và `sequelize-cli`
+* Version: `sequelize: ^6.37.1` và `sequelize-cli: ^6.22.1`
 * Reference: [Sequelize Migrations](https://sequelize.org/docs/v6/other-topics/migrations/)
 
 ## 1. Giải thích flow
@@ -12,21 +14,148 @@ Các câu lệnh để chạy migration đã được config trong `package.json
     "migrate": "npx sequelize-cli db:migrate --name",
     "migrate.all": "npx sequelize-cli db:migrate",
     "migration.create": "npx sequelize-cli migration:generate --name",
-    "migration.rollback": "npx sequelize-cli db:migrate:undo --seed",
+    "migration.rollback": "npx sequelize-cli db:migrate:undo",
+    "migration.rollback.name": "npx sequelize-cli db:migrate:undo --name",
     "migration.rollback.all": "npx sequelize-cli db:migrate:undo:all",
     "seed": "npx sequelize-cli db:seed --seed",
     "seed.all": "npx sequelize-cli db:seed:all",
     "seed.create": "npx sequelize-cli seed:generate --name",
-    "seed.rollback": "npx sequelize-cli db:seed:undo --seed",
+    "seed.rollback": "npx sequelize-cli db:seed:undo",
+    "seed.rollback.name": "npx sequelize-cli db:seed:undo --seed",
     "seed.rollback.all": "npx sequelize-cli db:seed:undo:all"
 ``` 
 
-## 2. Cách chạy migrations
+## 2. Các thao tác với migrations file
 #### 2.1. Schema migrations
 - Tạo 1 file migration
-```js
+```
 npm run migrate.create name-of-file
 ```
-Khi đó Sequelize sẽ tạo cho chúng ta 1 file với format `timestamp-name-of-file.js`. Trong file sẽ có 2 hàm, `up` và `down`:
+Khi đó Sequelize sẽ tạo cho chúng ta 1 file với format `timestamp-name-of-file.js` trong folder `migrations`. Trong file sẽ có 2 hàm, `up` và `down`:
 ```js
+'use strict';
+
+/** @type {import('sequelize-cli').Migration} */
+module.exports = {
+  async up (queryInterface, Sequelize) {
+    /**
+     * Khi chạy migrate, Sequelize sẽ chạy hàm up
+     *
+     * Example:
+     * await queryInterface.createTable('users', { id: Sequelize.INTEGER });
+     */
+  },
+
+  async down (queryInterface, Sequelize) {
+    /**
+     * Khi muốn huỷ migrate đã chạy trước đó, Sequelize sẽ chạy hàm down
+     *
+     * Example:
+     * await queryInterface.dropTable('users');
+     */
+  }
+};
 ```
+Việc thêm data vào migration giống như cách làm với `sequelize.define` trong các file models DTO. Tham khảo trong repo. 
+
+- Chạy 1 file migration
+```
+npm run migrate name-of-file
+```
+hoặc (nếu đã chạy nhiều migration trước đó, Sequelize sẽ chỉ chạy những file migration mới được tạo), bạn chỉ cần:
+```
+npm run migrate
+```
+
+- Chạy tất cả migration (cho trường hợp chạy migrations lần đầu)
+```
+npm run migrate.all
+```
+
+- Undo lại 1 file migration bất kì
+```
+npm run migration.rollback.name name-of-file
+```
+
+- Undo lại migration gần nhất
+```
+npm run migration.rollback
+```
+
+- Undo tất cả các migrations
+```
+npm run migration.rollback.name
+```
+
+#### 2.2 Seed migrations
+- Tạo 1 seed
+```
+npm run seed.create name-of file
+```
+Sequelize sẽ tạo 1 file `timestamp-name-of-file.js` trong folder `seeders`. Cũng với 2 hàm `up` và `down`, flow giống như schema migrations
+```js
+'use strict';
+
+/** @type {import('sequelize-cli').Migration} */
+module.exports = {
+  async up (queryInterface, Sequelize) {
+    /**
+     * Add seed commands here.
+     *
+     * Example:
+     * await queryInterface.bulkInsert('People', [{
+     *   name: 'John Doe',
+     *   isBetaMember: false
+     * }], {});
+    */
+  },
+
+  async down (queryInterface, Sequelize) {
+    /**
+     * Add commands to revert seed here.
+     *
+     * Example:
+     * await queryInterface.bulkDelete('People', null, {});
+     */
+  }
+};
+```
+**NOTE**: Đảm bảo value insert ở dạng '' chứ không phải "". Ví dụ:
+- ❌
+`
+{
+  id: "4404f003-1192-4aae-86e0-69dc273f181c"
+}
+`
+- ✅
+`
+{
+  id: '4404f003-1192-4aae-86e0-69dc273f181c'
+}
+`
+- Chạy 1 file seed
+```
+npm run seed name-of-file
+```
+
+- Chạy tất cả seed files (cho trường hợp chạy dummy lần đầu)
+```
+npm run seed.all
+```
+
+- Undo lại 1 file seed bất kì
+```
+npm run seed.rollback.name name-of-file
+```
+
+- Undo lại seed gần nhất
+```
+npm run seed.rollback
+```
+
+- Undo tất cả các seeds
+```
+npm run seed.rollback.all
+```
+
+
