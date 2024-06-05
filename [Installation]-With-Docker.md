@@ -1,4 +1,5 @@
-Xây dựng các services theo hướng độc lập và chạy Docker run từng services và kết nối với nhau.
+Dựa theo flow install thủ công đã được giải thích tại [đây](https://github.com/techcomrade/fmECG/wiki/%5BInstallation%5D-Manual). Chúng ta có thể thấy khá nhiều các package cần cài và điều đó có thể khá mất thời gian. \
+Việc team thêm một giải pháp dùng Docker sẽ giúp người mới không cần cài package thủ công (Docker do that for us), đồng thời xây dựng các services theo hướng độc lập và chạy Docker run từng services và kết nối với nhau.
 Các tools cần thiết:
 - Docker CLI: `version: latest` or `version: 25.x.x`
 - Docker Desktop: `optional`
@@ -6,6 +7,9 @@ Các tools cần thiết:
 
 Yêu cầu với repo:
 - Có đủ 3 file .env.docker cho (`server-web`, `bin`, `server_chat`)
+
+Yêu cầu với người dùng:
+- Có kiến thức cơ bản về Docker (images, containers, commands, Dockerfile, docker compose) (có thể tìm hiểu sau)
 
 ## 1. Cách run repo với Docker
 ### 1.1. Lưu ý cho lần đầu tiên chạy
