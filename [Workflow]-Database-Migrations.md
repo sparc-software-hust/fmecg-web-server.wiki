@@ -30,6 +30,12 @@ npm run migrate.all
 npm run seed.all
 ```
 
+**NOTE**: Nếu run seed lỗi thì rollback và run lại:
+```
+npm run seed.rollback.all
+npm run seed.all
+```
+
 Nếu thêm 1 trường mới vào bảng đã có sẵn, các bước sẽ được hướng dẫn trong `2.1`.
 
 ## 2. Các thao tác với migrations file
