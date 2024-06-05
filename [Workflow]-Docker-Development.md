@@ -21,7 +21,7 @@ Yêu cầu với repo:
 - Đổi tên tất cả các file được copy vào folder thành .env.docker
 
 ### 1.2. Cách run Docker
-- Cú pháp chạy:
+- Cú pháp chạy (chạy từ root directory repo):
 ```
 make name-of-command
 ```
