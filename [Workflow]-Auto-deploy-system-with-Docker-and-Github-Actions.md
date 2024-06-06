@@ -79,7 +79,8 @@ jobs:
           push: true
           tags: ${{ matrix.image }}:latest
   
-  # nếu flow build ở trên thành công -> thực hiện ssh vào server -> tải các services vừa được up lên và run
+  # nếu flow build ở trên thành công -> thực hiện ssh vào server 
+  # -> tải các services vừa được up lên và run
   run-docker-images:
     needs: docker-build
     runs-on: ubuntu-latest
@@ -95,6 +96,9 @@ jobs:
           git pull origin development
           make app
 ```
+## Demo
+![Screenshot 2024-06-06 at 11 35 42](https://github.com/techcomrade/fmECG/assets/83997264/e1c9b053-5dff-4cb7-b1ca-5f42bc8d1e51)
+
 
 ## Reference
 - [Cách viết file .yaml GHA](https://docs.github.com/en/enterprise-cloud@latest/actions/using-workflows/workflow-syntax-for-github-actions)
