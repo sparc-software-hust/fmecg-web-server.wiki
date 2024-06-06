@@ -8,6 +8,7 @@ Các lib cần chuẩn bị:
 
 **Với Mobile App**
 - `Flutter: version 3.16.9`
+- `Android Studio Java ver17`
 - 1 chiếc điện thoại Android API 30 trở lên hoặc Android simulator
 
 **Với Chat Server**
