@@ -22,7 +22,7 @@ Yêu cầu với người dùng:
   - `server-web-env-docker` vào `/server-web`
   - `bin-env-docker` vào `/frontend_web/bin`
   - `server-chat-env-docker` vào `/server_chat`
-- Đổi tên tất cả các file được copy vào folder thành .env.docker
+- Đổi tên tất cả các file được copy vào folder thành `.env.docker`
 
 ### 1.2. Cách run Docker
 - Cú pháp chạy (chạy từ root directory repo):
