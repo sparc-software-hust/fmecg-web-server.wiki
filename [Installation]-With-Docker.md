@@ -66,3 +66,10 @@ chatdev:
 	docker compose --profile backend -f docker-compose-dev.yml up --build --detach; \
 	docker exec -it chat-fmecg iex -S mix phx.server
 ```
+- **NOTE**: sau khi thực hiện chạy xong cần cấp 1 quyền cho mysql (sẽ fix sau) (MYSQL_ROOT_PASSWORD trong .env.docker)
+```bash
+make db
+mysql -u -root - p
+ALTER USER 'root'@'%' IDENTIFIED WITH mysql_native_password BY MYSQL_ROOT_PASSWORD;
+flush privileges;
+```
