@@ -36,7 +36,7 @@ Open your terminal and run the following command to generate an SSH key pair:
 ```bash
 ssh-keygen -t rsa -b 4096
 ```
-###Step 2: Copy Public Key to Server
+### Step 2: Copy Public Key to Server
 Use the following command to copy the public key to the server:
 
 ```bash
@@ -44,7 +44,7 @@ ssh-copy-id username@server_ip
 ```
 Replace username with the user on the server and server_ip with the server's IP address.
 
-###Step 3: SSH into Server Without a Password
+### Step 3: SSH into Server Without a Password
 After configuring the keys, you can SSH into the server without needing a password:
 
 ```bash
