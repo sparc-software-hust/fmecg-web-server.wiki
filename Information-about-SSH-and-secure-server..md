@@ -1,6 +1,5 @@
 #About SSH and secure server SSH
 
-
 ## Understanding SSH Method
 
 SSH (Secure Shell) is a protocol used for remote control and server editing. It uses cryptographic techniques to ensure secure and encrypted communication during the process. There are three different encryption methods:
@@ -26,7 +25,7 @@ The SSH command consists of three parts:
 
 ```bash
 ssh {user}@{host}
-
+'''
 ssh: Indicates that you want to open a secure shell connection.
 {user}: The username of the account you want to use to log in.
 {host}: The computer you want to access, which can be an IP address or a domain name.
