@@ -1,4 +1,3 @@
-#Information about SSH and secure server.
 
 ## Understanding SSH Method
 
@@ -30,7 +29,7 @@ ssh: Indicates that you want to open a secure shell connection.
 {user}: The username of the account you want to use to log in.
 {host}: The computer you want to access, which can be an IP address or a domain name.
 
-##Using SSH Keygen
+## Using SSH Keygen
 ### Step 1: Generate SSH Key Pair
 Open your terminal and run the following command to generate an SSH key pair:
 
@@ -51,7 +50,7 @@ After configuring the keys, you can SSH into the server without needing a passwo
 ```bash
 ssh username@server_ip
 ```
-###Notes:
+### Notes:
 The public key (id_rsa.pub) is stored on the server in the file ~/.ssh/authorized_keys.
 The private key (id_rsa) is stored on your computer and must be kept secure.
 ## Enhancing SSH Security
