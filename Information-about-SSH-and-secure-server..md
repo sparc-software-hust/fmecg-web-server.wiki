@@ -25,58 +25,60 @@ The SSH command consists of three parts:
 ```bash
 ssh {user}@{host}
 ```
+
 ssh: Indicates that you want to open a secure shell connection.
 {user}: The username of the account you want to use to log in.
 {host}: The computer you want to access, which can be an IP address or a domain name.
-Using SSH Keygen
-Step 1: Generate SSH Key Pair
+
+##Using SSH Keygen
+### Step 1: Generate SSH Key Pair
 Open your terminal and run the following command to generate an SSH key pair:
 
-bash
-Sao chép mã
+```bash
 ssh-keygen -t rsa -b 4096
-Step 2: Copy Public Key to Server
+```
+###Step 2: Copy Public Key to Server
 Use the following command to copy the public key to the server:
 
-bash
-Sao chép mã
+```bash
 ssh-copy-id username@server_ip
+```
 Replace username with the user on the server and server_ip with the server's IP address.
 
-Step 3: SSH into Server Without a Password
+###Step 3: SSH into Server Without a Password
 After configuring the keys, you can SSH into the server without needing a password:
 
-bash
-Sao chép mã
+```bash
 ssh username@server_ip
-Notes:
+```
+###Notes:
 The public key (id_rsa.pub) is stored on the server in the file ~/.ssh/authorized_keys.
 The private key (id_rsa) is stored on your computer and must be kept secure.
-Enhancing SSH Security
+## Enhancing SSH Security
 1. Use a Complex Password
 2. Disable Empty Passwords
 This setting prevents users without passwords from logging in via SSH. Edit the configuration file:
 
-bash
-Sao chép mã
+```bash
 vi /etc/ssh/sshd_config
+```
 Add the following line:
 
-bash
-Sao chép mã
+```bash
 PermitEmptyPasswords no
+```
 3. Configure Idle Timeout Interval
 This setting automatically logs out users after a period of inactivity. Edit the configuration file:
 
-bash
-Sao chép mã
+```bash
 vi /etc/ssh/sshd_config
+```
 Add the following lines:
 
-bash
-Sao chép mã
+```bash
 ClientAliveInterval 360
 ClientAliveCountMax 0
+```
 4. Change the SSH Port
 5. Use an SSH Proxy
 6. Enable Two-Factor Authentication (Google Authenticator)
@@ -84,23 +86,23 @@ ClientAliveCountMax 0
 8. Restrict SSH Access to Specific Users
 Edit the configuration file:
 
-bash
-Sao chép mã
+```bash
 vi /etc/ssh/sshd_config
+```
 Add the following line:
 
-bash
-Sao chép mã
+```bash
 AllowUsers user1 user2
+```
 9. Disable Root Login for SSH
 10. Use Only SSH Protocol 2
 SSH supports connections over both Protocol 1 and 2. However, Protocol 1 is outdated and less secure. Edit the configuration file:
 
-bash
-Sao chép mã
+```bash
 vi /etc/ssh/sshd_config
+```
 Modify the line:
 
-bash
-Sao chép mã
+```bash
 #Protocol 2, 1 => Protocol 2
+```
