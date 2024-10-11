@@ -169,19 +169,7 @@ module.exports = {
   }
 };
 ```
-**NOTE**: Đảm bảo value insert ở dạng '' chứ không phải "". Ví dụ:
-- ❌
-`
-{
-  id: "4404f003-1192-4aae-86e0-69dc273f181c"
-}
-`
-- ✅
-`
-{
-  id: '4404f003-1192-4aae-86e0-69dc273f181c'
-}
-`
+**NOTE**: Đảm bảo phải `await` mỗi command. Nếu không sẽ không báo lỗi nhưng không insert được.
 
 
 - Chạy 1 file seed
